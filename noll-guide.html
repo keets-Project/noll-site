@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noll — how it works</title>
+<!-- Fonts are self-hosted (fonts/fonts.css beside this page) so a reader's
+     visit reaches no third party — the page lives the way the app teaches.
+     The published copy in noll-site/ carries the font files; this master in
+     noll-docs has no fonts/ folder and falls back to system fonts, which is
+     fine for editing. -->
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root{
+    --ink:        #10171a;
+    --ink-soft:   #4a575c;
+    --ink-faint:  #8a969a;
+    --paper:      #e7eae7;
+    --paper-warm: #f1f3f0;
+    --rule:       #c9d0cb;
+    --unverified: #b4531b;
+    --verified:   #1d6b4c;
+    --screen:     #0b1013;
+
+    --display: "Space Grotesk", system-ui, sans-serif;
+    --body:    "Source Serif 4", Georgia, serif;
+    --mono:    "JetBrains Mono", ui-monospace, monospace;
+
+    --measure: 34rem;
+  }
+
+  *{ box-sizing:border-box; }
+
+  html{ -webkit-text-size-adjust:100%; }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:1.0625rem;
+    line-height:1.65;
+    font-optical-sizing:auto;
+  }
+
+  .wrap{
+    max-width:60rem;
+    margin:0 auto;
+    padding:0 1.5rem 6rem;
+  }
+
+  /* ---------- masthead ---------- */
+
+  .masthead{
+    padding:4.5rem 0 3rem;
+    border-bottom:1px solid var(--rule);
+  }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:0.6875rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    margin:0 0 2.5rem;
+  }
+
+  .masthead h1{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(2.75rem, 7vw, 4.75rem);
+    line-height:1.02;
+    letter-spacing:-0.035em;
+    margin:0 0 1.5rem;
+    max-width:16ch;
+  }
+
+  .standfirst{
+    max-width:var(--measure);
+    font-size:1.1875rem;
+    color:var(--ink-soft);
+    margin:0;
+  }
+
+  /* ---------- the zero panel ---------- */
+
+  .zero{
+    margin:3.5rem 0 0;
+    border:1px solid var(--rule);
+    background:var(--paper-warm);
+  }
+
+  .zero-head{
+    padding:1.25rem 1.5rem;
+    border-bottom:1px solid var(--rule);
+    font-family:var(--mono);
+    font-size:0.6875rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+
+  .zero-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:1.5rem;
+    padding:0.9rem 1.5rem;
+    border-bottom:1px solid var(--rule);
+  }
+  .zero-row:last-child{ border-bottom:0; }
+
+  .zero-label{ font-size:1rem; }
+
+  .zero-value{
+    font-family:var(--mono);
+    font-size:0.8125rem;
+    color:var(--ink-soft);
+    text-align:right;
+    flex-shrink:0;
+  }
+
+  .zero-value strong{
+    font-weight:700;
+    color:var(--ink);
+  }
+
+  /* ---------- sections ---------- */
+
+  section{ padding-top:4.5rem; }
+
+  h2{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(1.6rem, 3.5vw, 2.1rem);
+    letter-spacing:-0.025em;
+    line-height:1.15;
+    margin:0 0 1.25rem;
+    max-width:20ch;
+  }
+
+  h3{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:1.0625rem;
+    letter-spacing:-0.01em;
+    margin:0 0 0.4rem;
+  }
+
+  p{ max-width:var(--measure); margin:0 0 1.1rem; }
+
+  .lede{ font-size:1.125rem; color:var(--ink-soft); }
+
+  a{ color:var(--ink); text-decoration-thickness:1px; text-underline-offset:0.18em; }
+
+  code{
+    font-family:var(--mono);
+    font-size:0.85em;
+    background:var(--paper-warm);
+    border:1px solid var(--rule);
+    padding:0.1em 0.35em;
+  }
+
+  /* ---------- numbered steps ---------- */
+
+  .steps{
+    list-style:none;
+    margin:2.5rem 0 0;
+    padding:0;
+    counter-reset:step;
+  }
+
+  .steps > li{
+    counter-increment:step;
+    display:grid;
+    grid-template-columns:3.5rem 1fr;
+    gap:0 1.25rem;
+    padding:1.75rem 0;
+    border-top:1px solid var(--rule);
+  }
+
+  .steps > li::before{
+    content:counter(step, decimal-leading-zero);
+    font-family:var(--mono);
+    font-size:0.75rem;
+    font-weight:700;
+    color:var(--ink-faint);
+    padding-top:0.35rem;
+  }
+
+  .steps p{ margin:0; }
+  .steps p + p{ margin-top:0.7rem; }
+
+  /* ---------- screenshots ---------- */
+
+  .shots{
+    display:flex;
+    flex-wrap:wrap;
+    gap:1.5rem;
+    margin:2.25rem 0;
+    align-items:flex-start;
+  }
+
+  .shot{
+    margin:0;
+    flex:0 1 16rem;
+    max-width:16rem;
+  }
+
+  .shot img{
+    display:block;
+    width:100%;
+    height:auto;
+    border-radius:18px;
+    border:1px solid var(--rule);
+    box-shadow:0 1px 2px rgba(16,23,26,0.08), 0 8px 24px rgba(16,23,26,0.10);
+    background:var(--screen);
+  }
+
+  .shot figcaption{
+    font-family:var(--mono);
+    font-size:0.6875rem;
+    line-height:1.5;
+    letter-spacing:0.04em;
+    color:var(--ink-faint);
+    margin-top:0.75rem;
+  }
+
+  /* ---------- status dots ---------- */
+
+  .status-pair{
+    display:grid;
+    gap:1px;
+    background:var(--rule);
+    border:1px solid var(--rule);
+    margin:2.5rem 0 0;
+  }
+
+  @media (min-width:44rem){
+    .status-pair{ grid-template-columns:1fr 1fr; }
+  }
+
+  .status{
+    background:var(--paper-warm);
+    padding:1.5rem;
+  }
+
+  .status-title{
+    display:flex;
+    align-items:center;
+    gap:0.6rem;
+    font-family:var(--display);
+    font-weight:500;
+    font-size:1rem;
+    margin-bottom:0.6rem;
+  }
+
+  .dot{
+    width:0.6rem;
+    height:0.6rem;
+    border-radius:50%;
+    flex-shrink:0;
+  }
+  .dot-unverified{ background:var(--unverified); }
+  .dot-verified{ background:var(--verified); }
+
+  .status p{
+    margin:0;
+    font-size:0.9375rem;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- callout ---------- */
+
+  .callout{
+    margin:2.5rem 0 0;
+    padding:1.5rem;
+    border-left:3px solid var(--unverified);
+    background:var(--paper-warm);
+    max-width:var(--measure);
+  }
+
+  .callout h3{ color:var(--unverified); }
+  .callout p:last-child{ margin-bottom:0; }
+
+  /* ---------- faq ---------- */
+
+  .faq{ margin-top:2.5rem; border-top:1px solid var(--rule); max-width:var(--measure); }
+
+  details{ border-bottom:1px solid var(--rule); }
+
+  summary{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:1.0625rem;
+    padding:1.1rem 2rem 1.1rem 0;
+    cursor:pointer;
+    list-style:none;
+    position:relative;
+  }
+
+  summary::-webkit-details-marker{ display:none; }
+
+  summary::after{
+    content:"+";
+    position:absolute;
+    right:0.25rem;
+    top:1rem;
+    font-family:var(--mono);
+    font-size:1rem;
+    color:var(--ink-faint);
+  }
+
+  details[open] summary::after{ content:"–"; }
+
+  details p{ padding-bottom:0.4rem; }
+  details p:last-child{ margin-bottom:1.1rem; }
+
+  /* ---------- footer ---------- */
+
+  footer{
+    margin-top:6rem;
+    padding-top:2rem;
+    border-top:1px solid var(--rule);
+    font-family:var(--mono);
+    font-size:0.6875rem;
+    letter-spacing:0.06em;
+    color:var(--ink-faint);
+    line-height:1.8;
+  }
+
+  :focus-visible{ outline:2px solid var(--unverified); outline-offset:3px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="eyebrow">Noll — user guide — draft</p>
+    <h1>Messages nobody else can read.</h1>
+    <p class="standfirst">No phone number, no email, no name. This page explains what Noll does, how to add your first person, and the one thing you should do when you're standing next to them.</p>
+  </header>
+
+  <section id="what-we-know">
+    <h2>What Noll knows about you</h2>
+    <p class="lede">Most messaging apps start by asking who you are. Noll never does — so there is nothing to hand over, leak, or sell.</p>
+
+    <div class="zero">
+      <div class="zero-head">Stored on our server about you</div>
+      <div class="zero-row"><span class="zero-label">Phone number</span><span class="zero-value"><strong>None</strong> — never asked</span></div>
+      <div class="zero-row"><span class="zero-label">Email address</span><span class="zero-value"><strong>None</strong> — never asked</span></div>
+      <div class="zero-row"><span class="zero-label">Your name</span><span class="zero-value"><strong>None</strong> — never asked</span></div>
+      <div class="zero-row"><span class="zero-label">Your contact list</span><span class="zero-value"><strong>Never uploaded</strong></span></div>
+      <div class="zero-row"><span class="zero-label">Your messages</span><span class="zero-value"><strong>Deleted on delivery</strong></span></div>
+      <div class="zero-row"><span class="zero-label">Who you talk to</span><span class="zero-value">Unreadable to us</span></div>
+    </div>
+
+    <p style="margin-top:1.5rem"><em>Noll</em> is Swedish for zero. The name is the specification.</p>
+  </section>
+
+  <section id="account">
+    <h2>Your account is a code, not a person</h2>
+    <p>When you first open Noll you're given an account id. It looks like <code>HJKM-NPQR-STUV</code> — three blocks of letters and digits, easy to read out because the confusable characters (0, 1, I, L, O) aren't in it.</p>
+
+    <div class="shots">
+      <figure class="shot">
+        <img src="screenshots/02-account-id.png" alt="The account screen showing a Noll account id in the XXXX-XXXX-XXXX format." loading="lazy">
+        <figcaption>Your account id — the whole identity. Nothing more exists.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="screenshots/01-my-code.png" alt="The My code screen: a QR code above the account id, with a Copy my code to share button." loading="lazy">
+        <figcaption>The "My code" screen. The square and the copy button both carry your full contact code — the id alone does not.</figcaption>
+      </figure>
+    </div>
+
+    <p>The id is your address. It isn't secret, and it isn't tied to anything about you. Nobody can look it up and find your name, your number, or where you live — because Noll never had any of that.</p>
+    <p>One distinction worth knowing, because the app will hold you to it: the short id is an address, and an address alone can't add anybody. What adds a contact is the <strong>full code</strong> — the QR square, or what the "Copy my code to share" button puts on your clipboard. That code carries the keys.</p>
+  </section>
+
+  <section id="adding">
+    <h2>Adding someone</h2>
+    <p class="lede">There are two ways in. Which one you use depends on whether the other person is standing next to you.</p>
+
+    <h3 style="margin-top:2.5rem">If you're together</h3>
+    <p>This is the good way. It takes about a minute and it's the only way that rules out an impostor completely.</p>
+
+    <ol class="steps">
+      <li>
+        <div>
+          <h3>Both open Noll</h3>
+          <p>You'll each need the app installed. It's free, and neither of you has to sign up for anything.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>One of you shows their code</h3>
+          <p>Tap <strong>+</strong>, then open your <strong>My code</strong> screen. The QR square appears.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>The other one scans it</h3>
+          <p>Tap <strong>+</strong> (Add contact), stay on the <strong>Scan</strong> tab, and point the camera at their screen. Fill the frame with the square and hold steady — a Noll code is dense.</p>
+          <p>You'll both appear in each other's contact lists — no accepting, no confirming, as long as the code was opened in the last ten minutes. Standing together, it will have been. This can take up to a minute to finish — the delay is deliberate, and it's explained below.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Compare the six words</h3>
+          <p>This is the step people skip, and it's the one that matters. It has its own section below.</p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="shots">
+      <figure class="shot">
+        <img src="screenshots/03-scan.png" alt="The Scan tab in Add contact: a camera view with corner markers and the note 'Safest. The keys move straight between the two phones.'" loading="lazy">
+        <figcaption>Scanning. As the screen says: the keys move straight between the two phones — no server involved.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="screenshots/05-waiting-banner.png" alt="The waiting state after a scan: a spinner with a note that the wait can take up to a minute and that the delay is deliberate." loading="lazy">
+        <figcaption>After the scan, Noll deliberately waits before sending the introduction. Leave the screen open — it finishes on its own.</figcaption>
+      </figure>
+    </div>
+
+    <h3 style="margin-top:3rem">If you're apart</h3>
+    <p>On your "My code" screen, tap <strong>Copy my code to share</strong> and send it to them any way you already talk — text, email, whatever. They open Noll, tap <strong>+</strong>, switch to the <strong>Paste code</strong> tab, paste, and tap <strong>Add</strong>.</p>
+
+    <div class="shots">
+      <figure class="shot">
+        <img src="screenshots/04-paste-code.png" alt="The Paste code tab: a field for the pasted code, Paste and Add buttons, and a warning that a pasted code arrived through some channel where it could have been swapped." loading="lazy">
+        <figcaption>The Paste code tab. Note what it asks for: the long code from "My code" — the short id alone carries no keys.</figcaption>
+      </figure>
+    </div>
+
+    <p>This works, but it isn't as safe: the code travelled through some channel — a message, an email, a photo — and that channel is where a code can be swapped. If someone replaced it on the way, you'd be talking to them instead, and everything would look normal.</p>
+    <p>That's exactly what the six words are for. Add the person now if it's convenient — then compare the words the next time you actually see them, or on a call you placed to a voice you know.</p>
+
+    <div class="callout">
+      <h3>Why does it take a minute?</h3>
+      <p>After you scan, Noll waits a random amount of time before sending the introduction. If it sent immediately, anyone watching the network could see two accounts connect at the same second and work out that you'd just met in person.</p>
+      <p>The wait is the point. Leave the screen open and it will finish on its own.</p>
+    </div>
+  </section>
+
+  <section id="six-words">
+    <h2>The six words</h2>
+    <p class="lede">Your messages are encrypted the moment you add someone. The six words answer a different question: are you encrypting them to the right person?</p>
+
+    <div class="shots">
+      <figure class="shot">
+        <img src="screenshots/06-six-words.png" alt="The verify screen: six numbered words with instructions for comparing them together or over a call, a warning if they don't match, and Not yet / Words match buttons." loading="lazy">
+        <figcaption>The verify screen. Your friend's phone shows six words too — if both lists are identical, in the same order, nobody is in the middle.</figcaption>
+      </figure>
+    </div>
+
+    <p>The words are calculated from the keys on your two phones. Nobody chooses them, and they can't be faked without changing what you'd both see.</p>
+    <p>Hold the two screens next to each other — or read them out loud on a call you placed, to a voice you know. Then you both tap <strong>Words match</strong>. From then on the contact carries the verified badge, and Noll raises an alarm if their keys ever change.</p>
+    <p>Before granting the badge, Noll asks you to confirm you really compared — because the key-change alarm is only worth anything if the verification was real. The badge says something, so the app makes sure you meant it.</p>
+
+    <div class="callout">
+      <h3>If the words don't match</h3>
+      <p>Stop. Don't send anything you wouldn't want read.</p>
+      <p>It usually means one of you reinstalled the app or got a new phone. But it can also mean someone has put themselves between you — and that's precisely the case the six words exist to catch.</p>
+      <p>Delete the contact and add them again in person.</p>
+    </div>
+
+    <div class="callout">
+      <h3>What a key-change warning means — and what it doesn't</h3>
+      <p>Noll shows this warning whenever something arrives claiming to be from someone you know, carrying keys that aren't the ones you have. That's worth warning about, every time.</p>
+      <p><strong>It doesn't, by itself, mean anyone attacked you.</strong> Anyone who knows both your address and theirs can make the warning appear — the server is never told who is sending, so your phone can only compare what arrives against what it already holds. The warning says one thing: <em>something claimed to be them and wasn't.</em></p>
+      <p>What settles it is comparing the six words on a channel you already trust. That's the one thing on your phone nobody in the middle can fake.</p>
+      <p>Messages from them may keep arriving while the warning stands, and that isn't a sign the warning is wrong: those come in on the keys you already had. It's the <em>new</em> key that's waiting for your decision.</p>
+      <p>And if the app tells you this has happened <strong>more than once</strong>, take it seriously. A reinstall happens once.</p>
+    </div>
+  </section>
+
+  <section id="dots">
+    <h2>The dot next to a name</h2>
+    <p>Every conversation shows one of two states. It's the whole trust model, in one dot.</p>
+
+    <div class="status-pair">
+      <div class="status">
+        <div class="status-title"><span class="dot dot-unverified"></span> NOT VERIFIED</div>
+        <p>Your messages are encrypted, but nobody has ruled out a middleman. You can talk normally — just compare the six words when you next get the chance.</p>
+      </div>
+      <div class="status">
+        <div class="status-title"><span class="dot dot-verified"></span> Verified in person</div>
+        <p>You've compared the six words and they matched. You know who you're talking to, and no server can change that without you seeing it.</p>
+      </div>
+    </div>
+
+    <div class="shots">
+      <figure class="shot">
+        <img src="screenshots/12-not-verified-chat.png" alt="A conversation whose header shows the orange NOT VERIFIED state." loading="lazy">
+        <figcaption>Not yet verified — encrypted, but nobody has ruled out a middleman. The app never hides which state you're in.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="screenshots/07-verified-chat.png" alt="A conversation whose header shows the green Verified in person state and a banner reading 'New encryption key for every message'." loading="lazy">
+        <figcaption>Verified in person. The green dot and shield stay in the header — the claim is always visible, never buried in a menu.</figcaption>
+      </figure>
+    </div>
+
+    <p style="margin-top:1.5rem">You never have to verify to use Noll. Most people won't, and their messages are still encrypted. But the dot is always honest about which one you've got.</p>
+  </section>
+
+  <section id="messages">
+    <h2>Messages, and what the marks mean</h2>
+    <p>Every message goes to the server sealed and unreadable, and stays there until your friend's phone confirms it has arrived — then the server deletes it. If they're online that takes a fraction of a second; if they're offline it waits until they come back. A message nobody ever comes back for is deleted after 30 days.</p>
+    <p>If <em>your</em> connection is down, the message shows <strong>Not sent</strong> in red. You don't have to do anything: it goes out by itself when the connection returns. A single tick means the server took the message — deliberately not a promise that your friend has read it, because proving that would mean tracking them.</p>
+    <p>Messages appear in the same order on both phones. The sender's send time travels inside the encryption, where the server can't see it — so the order is agreed between your two phones, not by anyone in between.</p>
+
+    <div class="shots">
+      <figure class="shot">
+        <img src="screenshots/08-not-sent.png" alt="A conversation where a message shows the red Not sent state." loading="lazy">
+        <figcaption>Not sent — the connection is down. The message is kept and goes out on its own when the connection returns.</figcaption>
+      </figure>
+    </div>
+
+    <p>Hold a message for more options: send it again, copy the text, or delete it from your phone. Each option says exactly what it can and cannot do — including that deleting removes your copy only; theirs stays.</p>
+    <p>One thing worth knowing about <strong>Copy</strong>: it puts the text on your phone's ordinary clipboard, where other apps can read it and where it stays after Noll locks. That's what copying means on Android and Noll can't change it — but since this page tells you screenshots are blocked, it should also tell you the one way text does leave.</p>
+  </section>
+
+  <section id="blocking">
+    <h2>Blocking, and how it differs from deleting</h2>
+    <p>Any contact can be blocked from their details screen. A blocked account can't message you, can't introduce itself again, and can't be added back by scanning or pasting its code. They are told nothing — from their side, silence.</p>
+    <p><strong>Deleting a contact is not blocking them.</strong> Deleting forgets: the conversation goes, and if they say hello again they arrive as a new request, unverified and visible. Blocking refuses: nothing from them reaches you at all. A key change is usually innocent — a reinstall, a new phone — so somebody who deletes in confusion hasn't silenced that person for good. If you mean to refuse them, block them; that is a separate, deliberate choice.</p>
+    <p>Settings has a Blocked list, where you can see who you've blocked and change your mind. One honest limit: blocking can't stop somebody making a <em>new</em> account — the same property that stops anyone tracking you across accounts.</p>
+  </section>
+
+  <section id="not-yet">
+    <h2>What Noll doesn't do</h2>
+    <p class="lede">Everything on this page describes an app that does less than the one you already use. That is the trade, and you should be able to read it in one place rather than discover it a week in.</p>
+    <p><strong>No photos, files or voice messages.</strong> Text only. They are planned, and there is one thing to solve first: encryption hides what a message says, not how big it is. A photo sent among short messages would tell the server a photo had been sent, without opening anything. Nothing else in Noll leaks that much, and this waits until it doesn't either.</p>
+    <p><strong>Messages arrive when you open Noll.</strong> There are no push notifications. Anything sent while Noll is closed waits for you — nothing is lost — and the list shows how many, beside each name, the moment you unlock. Your phone will not light up in your pocket, and that is the lock doing its job: Noll lets go of the key to your messages when the screen goes dark, so until you come back it cannot read them either.</p>
+    <p><strong>No group chats.</strong> One conversation is two people. Groups are planned.</p>
+    <p><strong>Nobody is told that you are typing, and nobody is told when you read.</strong> Both were left out on purpose rather than not built yet: they are a live feed of when you are holding your phone, and Noll's whole position is that no such feed should exist. For the same reason there is no online or last-seen status — <strong>no last-seen</strong>, not a hidden one.</p>
+    <p><strong>You cannot search your messages</strong> yet, and there is no message search planned for the first release.</p>
+    <p><strong>Sending is final.</strong> There is no unsend: once a message is on somebody's phone it is theirs, and Noll <strong>cannot reach into somebody else's phone</strong> to take it back. Deleting a message deletes your copy. An app that offered to delete both copies would be claiming a reach over your friend's phone that Noll does not have and does not want.</p>
+    <p><strong>There is no backup.</strong> Offering one would mean somewhere holding a copy of your messages, which is the one thing this design refuses. See <a href="#lost-phone">If you lose your phone</a> for what that means in practice.</p>
+  </section>
+
+  <section id="pin">
+    <h2>Your PIN, and its one hard rule</h2>
+    <p>Noll is locked behind a PIN of 8 to 10 digits — you choose the length at setup. Unlocking takes a second or two; the pause is the encryption doing its work, not the app being slow.</p>
+    <p><strong>Locking your phone locks Noll at the same moment.</strong> The next visit asks for Noll's PIN, however quickly you come back. Your phone's own lock screen is deliberately not the protection here — a device PIN can be watched over a shoulder or simply demanded — so Noll doesn't ride on it. Switching to another app with the screen on is different: come back within about half a minute and Noll won't ask.</p>
+    <p>Ten wrong entries in a row deletes the account — permanently, with a clear warning on screen from the third-to-last attempt. A correct entry at any point resets the count.</p>
+    <p>This is deliberate. A lock that merely pauses would be an invitation to keep guessing forever; Noll ends the question instead. Enter your PIN with that in mind, and know that a correct entry always brings you back to a full count.</p>
+    <p>Changing your PIN is switched off for now: we found a fault that could make an account impossible to open, so the control is greyed out until that is fixed. Nothing about an existing account is affected.</p>
+  </section>
+
+  <section id="lost-phone">
+    <h2>If you lose your phone</h2>
+    <p class="lede">This is the part we'd rather not write, and the part you most need to read.</p>
+    <p>Your account exists on your phone and nowhere else. There is no password to reset, no email to recover from, no support desk that can look you up — because we've never held anything that could identify you.</p>
+    <p>If the phone is lost, stolen, or wiped, the account is gone. Not locked. Gone. You'd start again with a new code, and add your contacts back one by one.</p>
+    <p>That's the cost of a server that knows nothing about you. We think it's the right trade, but you should make it with your eyes open — which is why Noll makes you say so before it will create the account at all. Setup asks you to tick a box reading <strong>"I understand that nobody can recover my account — not even Noll."</strong> The create button does nothing until you have. It's the one warning in the app you cannot click past, because it's the one thing that cannot be undone.</p>
+    <p>Deleting everything from Settings works the same way in reverse: it erases the account, every message and every contact on this phone, and it cannot reach anyone else's. Your account code and the public keys other people use to encrypt to you stay on the server — nothing readable, nothing about who you talked to, and useless the moment the phone holding the matching private half is gone. But the row isn't removed, and we'd rather write that here than let you assume otherwise.</p>
+  </section>
+
+  <section id="faq">
+    <h2>Common questions</h2>
+
+    <div class="faq">
+      <details>
+        <summary>Do I need a phone number?</summary>
+        <p>No. Noll never asks for one, and there's nowhere to enter one. Your account is the code you were given when you first opened the app.</p>
+      </details>
+
+      <details>
+        <summary>Can you read my messages?</summary>
+        <p>No. Messages are encrypted on your phone before they're sent, and only the person you sent them to can open them. Our server passes along a sealed envelope it can't see inside — then deletes it as soon as it's delivered.</p>
+        <p>You don't have to take our word for it. That's what the six words are for.</p>
+      </details>
+
+      <details>
+        <summary>What happens if my friend is offline?</summary>
+        <p>The message waits on our server until they come back, then it's delivered and deleted. If they don't come back for a long time, it's deleted anyway.</p>
+      </details>
+
+      <details>
+        <summary>Why is there no "read" receipt?</summary>
+        <p>Because proving someone read a message means watching them. Noll shows one tick — the server took the message — and stops there on purpose.</p>
+      </details>
+
+      <details>
+        <summary>Why can't I search for people by name?</summary>
+        <p>Because there are no names to search. A directory of users is exactly the kind of thing Noll is built not to have — so the only way to add someone is for them to give you their code.</p>
+      </details>
+
+      <details>
+        <summary>Can I use the same account on two devices?</summary>
+        <p>Not today. Your account lives on one phone.</p>
+      </details>
+
+      <details>
+        <summary>Why can't I take a screenshot inside Noll?</summary>
+        <p>Deliberate, not a fault. Noll blocks screenshots and screen recording of itself, and keeps the last conversation out of the phone's task switcher — so no picture of your messages sits on disk in a place neither of you chose. A messenger whose claim is that only two phones hold the plaintext shouldn't be quietly making a third copy.</p>
+      </details>
+
+      <details>
+        <summary>What if I install an older version of Noll by mistake?</summary>
+        <p>Noll notices and stops, rather than guessing. It tells you the version you've installed is too old for your data and changes nothing at all — your account, contacts and messages are left exactly as they are. Install the newer version again and they open.</p>
+        <p>The same applies if an update to your data is interrupted partway: nothing is lost, everything is exactly as it was, and you can try again. Refusing to open something it doesn't understand is the safe answer; guessing is the one that could lose an account.</p>
+      </details>
+
+      <details>
+        <summary>Is it free?</summary>
+        <p>Yes. Everything described on this page is free, with no account to pay for and no advertising.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    <p>Noll — user guide — draft, updated as the app develops.<br>
+    Screenshots are rendered from the app's real screens with fixture data — no real account exists behind any id shown on this page.<br>
+    This page expects the images in a <code>screenshots/</code> folder beside it.</p>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noll — Privacy Policy</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root{
+    --ink:        #10171a;
+    --ink-soft:   #4a575c;
+    --ink-faint:  #8a969a;
+    --paper:      #e7eae7;
+    --paper-warm: #f1f3f0;
+    --rule:       #c9d0cb;
+    --unverified: #b4531b;
+    --verified:   #1d6b4c;
+
+    --display: "Space Grotesk", system-ui, sans-serif;
+    --body:    "Source Serif 4", Georgia, serif;
+    --mono:    "JetBrains Mono", ui-monospace, monospace;
+
+    --measure: 34rem;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:1.0625rem;
+    line-height:1.65;
+    font-optical-sizing:auto;
+  }
+
+  .wrap{
+    max-width:44rem;
+    margin:0 auto;
+    padding:0 1.5rem 6rem;
+  }
+
+  nav.site{
+    padding:1.25rem 0 0;
+    font-family:var(--mono);
+    font-size:0.6875rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+  }
+  nav.site a{ color:var(--ink-soft); text-decoration:none; margin-right:1.5rem; }
+  nav.site a:hover{ color:var(--ink); text-decoration:underline; }
+
+  .masthead{
+    padding:3.5rem 0 2.5rem;
+    border-bottom:1px solid var(--rule);
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:0.6875rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    margin:0 0 2rem;
+  }
+  .masthead h1{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(2.25rem, 6vw, 3.5rem);
+    line-height:1.05;
+    letter-spacing:-0.03em;
+    margin:0 0 1.25rem;
+  }
+  .standfirst{
+    max-width:var(--measure);
+    font-size:1.125rem;
+    color:var(--ink-soft);
+    margin:0;
+  }
+  .meta{
+    font-family:var(--mono);
+    font-size:0.75rem;
+    color:var(--ink-soft);
+    margin:1.75rem 0 0;
+  }
+
+  h2{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(1.4rem, 3vw, 1.75rem);
+    letter-spacing:-0.02em;
+    line-height:1.15;
+    margin:3rem 0 1rem;
+  }
+  h3{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:1.0625rem;
+    margin:2rem 0 0.5rem;
+  }
+  p, li{ max-width:var(--measure); }
+  ul{ padding-left:1.25rem; }
+  code{
+    font-family:var(--mono);
+    font-size:0.85em;
+    background:var(--paper-warm);
+    border:1px solid var(--rule);
+    padding:0.05em 0.35em;
+    border-radius:3px;
+  }
+  a{ color:var(--ink); }
+
+  .zero{
+    margin:2.5rem 0 0;
+    border:1px solid var(--rule);
+    background:var(--paper-warm);
+  }
+  .zero-head{
+    padding:1.1rem 1.5rem;
+    border-bottom:1px solid var(--rule);
+    font-family:var(--mono);
+    font-size:0.6875rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .zero-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:1.5rem;
+    padding:0.85rem 1.5rem;
+    border-bottom:1px solid var(--rule);
+  }
+  .zero-row:last-child{ border-bottom:0; }
+  .zero-label{ font-size:1rem; }
+  .zero-value{
+    font-family:var(--mono);
+    font-size:0.8125rem;
+    color:var(--ink-soft);
+    text-align:right;
+    flex-shrink:0;
+  }
+  .zero-value strong{ color:var(--ink); }
+
+  .callout{
+    max-width:var(--measure);
+    border-left:3px solid var(--unverified);
+    background:var(--paper-warm);
+    padding:1rem 1.25rem;
+    margin:1.5rem 0;
+  }
+  .callout p{ margin:0.5rem 0; }
+
+  .lang-divider{
+    margin:5rem 0 0;
+    padding:2.5rem 0 0;
+    border-top:3px double var(--rule);
+  }
+
+  footer{
+    margin-top:5rem;
+    padding-top:1.5rem;
+    border-top:1px solid var(--rule);
+    font-size:0.875rem;
+    color:var(--ink-faint);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="site">
+    <a href="index.html">Noll</a>
+    <a href="noll-guide.html">User guide</a>
+    <a href="privacy.html" aria-current="page">Privacy</a>
+    <a href="#svenska">På svenska</a>
+  </nav>
+
+  <header class="masthead">
+    <p class="eyebrow">Noll — privacy policy</p>
+    <h1>Privacy policy</h1>
+    <p class="standfirst">Noll is built so that there is almost nothing to write a privacy policy about. This page describes the little that exists, and is deliberately honest about what our server can and cannot see.</p>
+    <p class="meta">Last updated: 16 August 2026 · Version 1.0 · Applies to the Android app <code>se.keets.noll_app</code> ("Noll")<br>
+    This policy is written in English and translated into Swedish below. The English version is the normative one; the Swedish version is a translation.</p>
+  </header>
+
+  <section id="short-version">
+    <h2>The short version</h2>
+    <div class="zero">
+      <div class="zero-head">Personal data Noll collects</div>
+      <div class="zero-row"><span class="zero-label">Phone number</span><span class="zero-value"><strong>None</strong> — never asked</span></div>
+      <div class="zero-row"><span class="zero-label">Email address</span><span class="zero-value"><strong>None</strong> — never asked</span></div>
+      <div class="zero-row"><span class="zero-label">Your name</span><span class="zero-value"><strong>None</strong> — never asked</span></div>
+      <div class="zero-row"><span class="zero-label">Your contact list</span><span class="zero-value"><strong>Never uploaded</strong></span></div>
+      <div class="zero-row"><span class="zero-label">Message contents</span><span class="zero-value"><strong>End-to-end encrypted</strong> — unreadable to us</span></div>
+      <div class="zero-row"><span class="zero-label">Analytics, ads, trackers</span><span class="zero-value"><strong>None</strong> — no third-party code at all</span></div>
+    </div>
+    <p style="margin-top:1.5rem">Your account is a random code generated on your phone. It is not linked to your identity, because Noll never learns your identity. There is no sign-up, no login, and no profile.</p>
+  </section>
+
+  <section id="never-collect">
+    <h2>1. What we never collect</h2>
+    <p>Noll has no concept of who you are. The app never asks for — and has nowhere to enter — a phone number, an email address, or a name. There is no user directory. Your contact list stays on your phone and is never uploaded. Nicknames you give your contacts stay on your phone and are never sent anywhere.</p>
+    <p>Noll contains no analytics, no advertising, no crash reporting service, and no third-party SDKs. Nothing — no fonts, no code, no configuration — is fetched from third parties at runtime.</p>
+  </section>
+
+  <section id="server-stores">
+    <h2>2. What our server stores</h2>
+    <p>Noll's server is a relay: its job is to pass sealed envelopes between phones. It stores two kinds of data:</p>
+    <h3>Your account row</h3>
+    <ul>
+      <li><strong>Your account id</strong> — a random code (format <code>XXXX-XXXX-XXXX</code>) generated on your phone. It contains no information about you.</li>
+      <li><strong>Your public keys</strong> — the material other people's phones use to encrypt messages to you. Public keys cannot be used to read anything.</li>
+      <li><strong>The day the account was created</strong> — the date only, not the time.</li>
+    </ul>
+    <p>The account row is stored permanently, including after you delete the app or use "Delete everything" — see section 7 for why, stated plainly.</p>
+    <h3>Messages in transit</h3>
+    <ul>
+      <li>Every message travels as a <strong>sealed, end-to-end encrypted envelope</strong>. The server cannot read its contents, and the sender's identity travels inside the encryption — the stored queue records only the recipient.</li>
+      <li>The server holds each envelope <strong>only until the receiving phone confirms it has arrived, then deletes it</strong>. If the recipient is online, that is a fraction of a second.</li>
+      <li>An envelope that is never collected is <strong>deleted after 30 days</strong>.</li>
+    </ul>
+  </section>
+
+  <section id="relay-sees">
+    <h2>3. What the relay can see — the honest part</h2>
+    <p>Most privacy policies stop at "we can't read your messages". That is true of Noll too, but it is not the whole picture, and we would rather you read the rest here than assume it away. A relay that delivers messages necessarily observes some things while it runs:</p>
+    <ul>
+      <li><strong>Envelope sizes and timing.</strong> Encryption hides what a message says, not how big it is or when it was sent. (This is also why Noll does not yet support photos or voice messages — see the <a href="noll-guide.html#not-yet">user guide</a>.)</li>
+      <li><strong>The recipient of each envelope.</strong> The queue is addressed by account id; the server must know where to deliver.</li>
+      <li><strong>Which account a connection belongs to.</strong> A phone proves which account it is before it may send. The sender's id is not written into the stored queue — a copy of the server's database would show recipients and opaque envelopes, not senders — but a running server watching its own connections could observe that the account connected as A sent an envelope addressed to B. We do not record this. The design does not yet make it impossible to record, and we will not claim otherwise; making it impossible ("sealed sender") is planned, and until it exists, anyone whose threat model includes the relay operator itself should treat that as the honest limit of today's design.</li>
+      <li><strong>IP addresses during a connection.</strong> Like every server on the internet, the relay sees the IP address of each connected phone while the connection is open. We do not log IP addresses and do not link them to account ids.</li>
+    </ul>
+    <div class="callout">
+      <p><strong>On "we do not log":</strong> no privacy policy can prove a negative. What we can state is our practice — connection logs, IP addresses and delivery events are not written to storage — and our design goal: to keep so little that there is nothing worth seizing, and over time to make the remaining observations technically impossible rather than merely unrecorded.</p>
+    </div>
+  </section>
+
+  <section id="on-device">
+    <h2>4. Data on your phone</h2>
+    <ul>
+      <li>Everything Noll stores on your phone — messages, contacts, keys — lives in a <strong>local encrypted database</strong>, locked behind a PIN of 8–10 digits that only you know.</li>
+      <li><strong>Ten consecutive wrong PIN entries permanently delete the account</strong> and everything in it. This is an anti-theft measure, and the app warns clearly before it happens.</li>
+      <li><strong>No cloud backup, no device transfer.</strong> Android's backup and device-to-device transfer mechanisms are switched off for all of Noll's data, on every Android version. No copy of your messages ever reaches Google's servers or a new handset.</li>
+      <li><strong>Screenshots and screen recording are blocked inside Noll</strong>, and no preview of your conversations appears in the phone's task switcher.</li>
+      <li>One deliberate exception, named because the line above might read as absolute: if you long-press a message and choose <strong>Copy</strong>, the text is placed on the phone's ordinary clipboard, where other apps can read it. That is what copying means on Android.</li>
+    </ul>
+  </section>
+
+  <section id="permissions">
+    <h2>5. App permissions</h2>
+    <ul>
+      <li><strong>Internet</strong> — to reach the relay server. This is the only network access the app has.</li>
+      <li><strong>Camera</strong> — only to scan another person's QR code when adding a contact. Scanning happens on your phone; no image is stored or transmitted.</li>
+    </ul>
+    <p>Noll requests no other permissions: no contacts, no storage, no microphone, no location.</p>
+  </section>
+
+  <section id="third-parties">
+    <h2>6. Third parties</h2>
+    <p>Noll shares no data with third parties, because it has nearly none to share and no mechanism to share it. There are no third-party services inside the app. Two third parties exist around the app, named for completeness:</p>
+    <ul>
+      <li><strong>Google Play</strong> distributes the app. What Google collects when you install an app is governed by Google's own privacy policy, not by us.</li>
+      <li><strong>GitHub Pages</strong> hosts this page and the user guide. Visits to this website are subject to GitHub's privacy policy. The app itself never contacts this website.</li>
+    </ul>
+  </section>
+
+  <section id="deletion">
+    <h2>7. Deleting your data</h2>
+    <p>Settings contains <strong>Delete everything</strong>: it erases the account, every message and every contact from your phone, confirmed by your PIN. It cannot be undone, by you or by us.</p>
+    <p>Stated plainly, because you are the kind of reader who wants to know:</p>
+    <ul>
+      <li>It cannot delete messages from anyone else's phone, and cannot make your contacts forget you.</li>
+      <li>Envelopes still waiting for you on the server are deleted when they expire (30 days at most), not at that instant.</li>
+      <li><strong>Your account row — the random id and your public keys — remains on the server permanently.</strong> Nothing in it is readable, nothing in it identifies you, and the keys become useless the moment the phone holding the private half is erased. But the row is not removed, and we would rather write that here than let you infer otherwise.</li>
+    </ul>
+  </section>
+
+  <section id="children">
+    <h2>8. Children</h2>
+    <p>Noll is not directed at children under 13. It collects no personal data from anyone, children included, and contains no advertising and no in-app purchases.</p>
+  </section>
+
+  <section id="changes">
+    <h2>9. Changes to this policy</h2>
+    <p>If this policy changes, the new version is published at this address with an updated date and version number at the top. The version history is public in this website's <a href="https://github.com/keets-Project/noll-site">source repository</a>, so any change is visible, not silent.</p>
+  </section>
+
+  <section id="contact">
+    <h2>10. Contact</h2>
+    <p>Questions about this policy or about Noll's privacy design can be raised as an issue in the public repository: <a href="https://github.com/keets-Project/noll-site/issues">github.com/keets-Project/noll-site/issues</a> (subject to GitHub's privacy policy).</p>
+    <p>We deliberately publish no email address: an inbox of support mail would itself be a store of personal data, which is the kind of thing this app exists to not have.</p>
+  </section>
+
+  <!-- ================= SVENSKA ================= -->
+
+  <section class="lang-divider" id="svenska">
+    <header>
+      <p class="eyebrow">Noll — integritetspolicy</p>
+      <h1 style="font-family:var(--display);font-weight:700;font-size:clamp(2rem,5vw,3rem);letter-spacing:-0.03em;line-height:1.05;margin:0 0 1.25rem">Integritetspolicy</h1>
+      <p class="standfirst">Noll är byggd så att det nästan inte finns något att skriva en integritetspolicy om. Den här sidan beskriver det lilla som finns, och är medvetet ärlig om vad vår server kan och inte kan se.</p>
+      <p class="meta">Senast uppdaterad: 16 augusti 2026 · Version 1.0 · Gäller Android-appen <code>se.keets.noll_app</code> ("Noll")<br>
+      Policyn är skriven på engelska och översatt till svenska. <strong>Den engelska versionen ovan är den normativa; detta är en översättning.</strong></p>
+    </header>
+
+    <h2>Kortversionen</h2>
+    <div class="zero">
+      <div class="zero-head">Personuppgifter Noll samlar in</div>
+      <div class="zero-row"><span class="zero-label">Telefonnummer</span><span class="zero-value"><strong>Inget</strong> — efterfrågas aldrig</span></div>
+      <div class="zero-row"><span class="zero-label">E-postadress</span><span class="zero-value"><strong>Ingen</strong> — efterfrågas aldrig</span></div>
+      <div class="zero-row"><span class="zero-label">Ditt namn</span><span class="zero-value"><strong>Inget</strong> — efterfrågas aldrig</span></div>
+      <div class="zero-row"><span class="zero-label">Din kontaktlista</span><span class="zero-value"><strong>Laddas aldrig upp</strong></span></div>
+      <div class="zero-row"><span class="zero-label">Meddelandeinnehåll</span><span class="zero-value"><strong>Totalsträckskrypterat</strong> — oläsbart för oss</span></div>
+      <div class="zero-row"><span class="zero-label">Analys, annonser, spårare</span><span class="zero-value"><strong>Inga</strong> — ingen tredjepartskod alls</span></div>
+    </div>
+    <p style="margin-top:1.5rem">Ditt konto är en slumpmässig kod som skapas på din telefon. Den är inte kopplad till din identitet, eftersom Noll aldrig får veta din identitet. Det finns ingen registrering, ingen inloggning och ingen profil.</p>
+
+    <h2>1. Vad vi aldrig samlar in</h2>
+    <p>Noll har inget begrepp om vem du är. Appen frågar aldrig efter — och har ingenstans att ange — telefonnummer, e-postadress eller namn. Det finns ingen användarkatalog. Din kontaktlista stannar på din telefon och laddas aldrig upp. Smeknamn du ger dina kontakter stannar på din telefon och skickas aldrig någonstans.</p>
+    <p>Noll innehåller ingen analys, ingen reklam, ingen kraschrapporteringstjänst och inga tredjeparts-SDK:er. Ingenting — inga typsnitt, ingen kod, ingen konfiguration — hämtas från tredje part när appen körs.</p>
+
+    <h2>2. Vad vår server lagrar</h2>
+    <p>Nolls server är ett relä: dess uppgift är att skicka förseglade kuvert mellan telefoner. Den lagrar två sorters data:</p>
+    <h3>Din kontorad</h3>
+    <ul>
+      <li><strong>Ditt konto-id</strong> — en slumpmässig kod (format <code>XXXX-XXXX-XXXX</code>) som skapas på din telefon. Den innehåller ingen information om dig.</li>
+      <li><strong>Dina publika nycklar</strong> — det material andras telefoner använder för att kryptera meddelanden till dig. Publika nycklar kan inte användas för att läsa något.</li>
+      <li><strong>Dagen kontot skapades</strong> — endast datumet, inte klockslaget.</li>
+    </ul>
+    <p>Kontoraden lagras permanent, även efter att du raderat appen eller använt "Delete everything" — se avsnitt 7, där det sägs rakt ut.</p>
+    <h3>Meddelanden på väg</h3>
+    <ul>
+      <li>Varje meddelande färdas som ett <strong>förseglat, totalsträckskrypterat kuvert</strong>. Servern kan inte läsa innehållet, och avsändarens identitet färdas inuti krypteringen — den lagrade kön innehåller bara mottagaren.</li>
+      <li>Servern behåller varje kuvert <strong>bara tills mottagarens telefon bekräftat att det kommit fram, och raderar det då</strong>. Är mottagaren online tar det en bråkdels sekund.</li>
+      <li>Ett kuvert som aldrig hämtas <strong>raderas efter 30 dagar</strong>.</li>
+    </ul>
+
+    <h2>3. Vad relät kan se — den ärliga delen</h2>
+    <p>De flesta integritetspolicyer stannar vid "vi kan inte läsa dina meddelanden". Det gäller Noll också, men det är inte hela bilden, och vi vill hellre att du läser resten här än antar den bort. Ett relä som levererar meddelanden ser med nödvändighet vissa saker medan det kör:</p>
+    <ul>
+      <li><strong>Kuvertstorlekar och tidpunkter.</strong> Kryptering döljer vad ett meddelande säger, inte hur stort det är eller när det skickades. (Det är också därför Noll ännu inte stödjer foton eller röstmeddelanden — se <a href="noll-guide.html#not-yet">användarguiden</a>.)</li>
+      <li><strong>Mottagaren av varje kuvert.</strong> Kön är adresserad med konto-id; servern måste veta vart den ska leverera.</li>
+      <li><strong>Vilket konto en anslutning tillhör.</strong> En telefon bevisar vilket konto den är innan den får skicka. Avsändarens id skrivs inte in i den lagrade kön — en kopia av serverns databas skulle visa mottagare och ogenomskinliga kuvert, inte avsändare — men en server som i drift iakttar sina egna anslutningar skulle kunna se att kontot anslutet som A skickade ett kuvert adresserat till B. Vi registrerar inte detta. Designen gör det ännu inte omöjligt att registrera, och det påstår vi inte heller; att göra det omöjligt ("sealed sender") är planerat, och tills det finns bör den vars hotbild omfattar själva reläoperatören betrakta detta som den ärliga gränsen för dagens design.</li>
+      <li><strong>IP-adresser under en anslutning.</strong> Som varje server på internet ser relät IP-adressen för varje ansluten telefon medan anslutningen är öppen. Vi loggar inte IP-adresser och kopplar dem inte till konto-id.</li>
+    </ul>
+    <div class="callout">
+      <p><strong>Om "vi loggar inte":</strong> ingen integritetspolicy kan bevisa en negation. Vad vi kan ange är vår praxis — anslutningsloggar, IP-adresser och leveranshändelser skrivs inte till lagring — och vårt designmål: att behålla så lite att det inte finns något värt att beslagta, och med tiden göra de återstående observationerna tekniskt omöjliga snarare än bara oregistrerade.</p>
+    </div>
+
+    <h2>4. Data på din telefon</h2>
+    <ul>
+      <li>Allt Noll lagrar på din telefon — meddelanden, kontakter, nycklar — ligger i en <strong>lokal krypterad databas</strong>, låst bakom en PIN på 8–10 siffror som bara du kan.</li>
+      <li><strong>Tio felaktiga PIN-försök i rad raderar kontot permanent</strong>, med allt i det. Det är ett stöldskydd, och appen varnar tydligt innan det sker.</li>
+      <li><strong>Ingen molnbackup, ingen enhetsöverföring.</strong> Androids backup- och överföringsmekanismer är avstängda för alla Nolls data, på alla Android-versioner. Ingen kopia av dina meddelanden når någonsin Googles servrar eller en ny telefon.</li>
+      <li><strong>Skärmdumpar och skärminspelning är blockerade inne i Noll</strong>, och ingen förhandsvisning av dina konversationer syns i telefonens app-växlare.</li>
+      <li>Ett medvetet undantag, nämnt eftersom raden ovan annars kan läsas som absolut: håller du in ett meddelande och väljer <strong>Copy</strong> läggs texten på telefonens vanliga urklipp, där andra appar kan läsa den. Det är vad kopiering betyder på Android.</li>
+    </ul>
+
+    <h2>5. Appens behörigheter</h2>
+    <ul>
+      <li><strong>Internet</strong> — för att nå reläservern. Det är appens enda nätverksåtkomst.</li>
+      <li><strong>Kamera</strong> — endast för att skanna en annan persons QR-kod när en kontakt läggs till. Skanningen sker på din telefon; ingen bild lagras eller skickas.</li>
+    </ul>
+    <p>Noll begär inga andra behörigheter: inga kontakter, ingen lagring, ingen mikrofon, ingen plats.</p>
+
+    <h2>6. Tredje parter</h2>
+    <p>Noll delar ingen data med tredje part, eftersom den nästan inte har någon att dela och ingen mekanism för att dela den. Det finns inga tredjepartstjänster i appen. Två tredje parter finns runt appen, nämnda för fullständighetens skull:</p>
+    <ul>
+      <li><strong>Google Play</strong> distribuerar appen. Vad Google samlar in när du installerar en app styrs av Googles egen integritetspolicy, inte av oss.</li>
+      <li><strong>GitHub Pages</strong> hostar den här sidan och användarguiden. Besök på webbplatsen omfattas av GitHubs integritetspolicy. Appen själv kontaktar aldrig den här webbplatsen.</li>
+    </ul>
+
+    <h2>7. Radera dina data</h2>
+    <p>Inställningarna innehåller <strong>Delete everything</strong>: den raderar kontot, varje meddelande och varje kontakt från din telefon, bekräftat med din PIN. Det kan inte ångras, varken av dig eller av oss.</p>
+    <p>Sagt rakt ut, eftersom du är den sortens läsare som vill veta:</p>
+    <ul>
+      <li>Den kan inte radera meddelanden från någon annans telefon, och kan inte få dina kontakter att glömma dig.</li>
+      <li>Kuvert som fortfarande väntar på dig på servern raderas när de löper ut (som mest 30 dagar), inte i det ögonblicket.</li>
+      <li><strong>Din kontorad — det slumpmässiga id:t och dina publika nycklar — blir kvar på servern permanent.</strong> Inget i den är läsbart, inget i den identifierar dig, och nycklarna blir oanvändbara i samma stund som telefonen med den privata halvan raderas. Men raden tas inte bort, och vi skriver hellre det här än låter dig anta motsatsen.</li>
+    </ul>
+
+    <h2>8. Barn</h2>
+    <p>Noll riktar sig inte till barn under 13 år. Appen samlar inte in personuppgifter från någon, barn inräknade, och innehåller varken reklam eller köp i appen.</p>
+
+    <h2>9. Ändringar i policyn</h2>
+    <p>Om policyn ändras publiceras den nya versionen på den här adressen med uppdaterat datum och versionsnummer överst. Versionshistoriken är offentlig i webbplatsens <a href="https://github.com/keets-Project/noll-site">källkodsarkiv</a>, så varje ändring är synlig, inte tyst.</p>
+
+    <h2>10. Kontakt</h2>
+    <p>Frågor om policyn eller om Nolls integritetsdesign kan ställas som ett ärende i det publika arkivet: <a href="https://github.com/keets-Project/noll-site/issues">github.com/keets-Project/noll-site/issues</a> (omfattas av GitHubs integritetspolicy).</p>
+    <p>Vi publicerar medvetet ingen e-postadress: en inkorg med supportmejl vore i sig ett lager av personuppgifter, alltså precis den sorts sak den här appen finns för att inte ha.</p>
+  </section>
+
+  <footer>
+    <p>Noll — <a href="index.html">about</a> · <a href="noll-guide.html">user guide</a> · <a href="privacy.html">privacy policy</a><br>
+    This site is static, self-contained and fetches nothing from third parties — it lives the way the app teaches.</p>
+  </footer>
+
+</div>
+</body>
+</html>

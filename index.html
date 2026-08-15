@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noll — the messenger that never asks who you are</title>
+<meta name="description" content="Noll is a messaging app with no phone number, no email, no name. End-to-end encrypted, zero-knowledge by design. Noll is Swedish for zero.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root{
+    --ink:        #10171a;
+    --ink-soft:   #4a575c;
+    --ink-faint:  #8a969a;
+    --paper:      #e7eae7;
+    --paper-warm: #f1f3f0;
+    --rule:       #c9d0cb;
+    --unverified: #b4531b;
+    --verified:   #1d6b4c;
+
+    --display: "Space Grotesk", system-ui, sans-serif;
+    --body:    "Source Serif 4", Georgia, serif;
+    --mono:    "JetBrains Mono", ui-monospace, monospace;
+
+    --measure: 34rem;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:1.0625rem;
+    line-height:1.65;
+    font-optical-sizing:auto;
+  }
+
+  .wrap{
+    max-width:44rem;
+    margin:0 auto;
+    padding:0 1.5rem 6rem;
+  }
+
+  nav.site{
+    padding:1.25rem 0 0;
+    font-family:var(--mono);
+    font-size:0.6875rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+  }
+  nav.site a{ color:var(--ink-soft); text-decoration:none; margin-right:1.5rem; }
+  nav.site a:hover{ color:var(--ink); text-decoration:underline; }
+
+  .masthead{
+    padding:4rem 0 3rem;
+    border-bottom:1px solid var(--rule);
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:0.6875rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    margin:0 0 2.5rem;
+  }
+  .masthead h1{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(2.5rem, 7vw, 4.25rem);
+    line-height:1.02;
+    letter-spacing:-0.035em;
+    margin:0 0 1.5rem;
+    max-width:18ch;
+  }
+  .standfirst{
+    max-width:var(--measure);
+    font-size:1.1875rem;
+    color:var(--ink-soft);
+    margin:0;
+  }
+
+  h2{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(1.4rem, 3vw, 1.75rem);
+    letter-spacing:-0.02em;
+    line-height:1.15;
+    margin:3rem 0 1rem;
+  }
+  p{ max-width:var(--measure); }
+  code{
+    font-family:var(--mono);
+    font-size:0.85em;
+    background:var(--paper-warm);
+    border:1px solid var(--rule);
+    padding:0.05em 0.35em;
+    border-radius:3px;
+  }
+  a{ color:var(--ink); }
+
+  .zero{
+    margin:2.5rem 0 0;
+    border:1px solid var(--rule);
+    background:var(--paper-warm);
+  }
+  .zero-head{
+    padding:1.1rem 1.5rem;
+    border-bottom:1px solid var(--rule);
+    font-family:var(--mono);
+    font-size:0.6875rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .zero-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:1.5rem;
+    padding:0.85rem 1.5rem;
+    border-bottom:1px solid var(--rule);
+  }
+  .zero-row:last-child{ border-bottom:0; }
+  .zero-label{ font-size:1rem; }
+  .zero-value{
+    font-family:var(--mono);
+    font-size:0.8125rem;
+    color:var(--ink-soft);
+    text-align:right;
+    flex-shrink:0;
+  }
+  .zero-value strong{ color:var(--ink); }
+
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(16rem, 1fr));
+    gap:1rem;
+    margin:2rem 0 0;
+  }
+  .card{
+    display:block;
+    border:1px solid var(--rule);
+    background:var(--paper-warm);
+    padding:1.25rem 1.5rem 1.4rem;
+    text-decoration:none;
+    color:var(--ink);
+  }
+  .card:hover{ border-color:var(--ink-soft); }
+  .card h3{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:1.0625rem;
+    margin:0 0 0.4rem;
+  }
+  .card p{
+    margin:0;
+    font-size:0.9375rem;
+    color:var(--ink-soft);
+  }
+  .card .go{
+    font-family:var(--mono);
+    font-size:0.75rem;
+    color:var(--ink-soft);
+    display:inline-block;
+    margin-top:0.75rem;
+  }
+
+  footer{
+    margin-top:5rem;
+    padding-top:1.5rem;
+    border-top:1px solid var(--rule);
+    font-size:0.875rem;
+    color:var(--ink-faint);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="site">
+    <a href="index.html" aria-current="page">Noll</a>
+    <a href="noll-guide.html">User guide</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="privacy.html#svenska">På svenska</a>
+  </nav>
+
+  <header class="masthead">
+    <p class="eyebrow">Noll — Swedish for zero</p>
+    <h1>The messenger that never asks who you are.</h1>
+    <p class="standfirst">No phone number, no email, no name. Noll is a messaging app whose server knows as close to nothing as we can make it — and this site tells you exactly where "close to nothing" ends.</p>
+  </header>
+
+  <section id="what">
+    <h2>What Noll is</h2>
+    <p>Noll is a messaging app that never asks who you are. Your account is a random code that lives on your phone only. Messages are end-to-end encrypted; the server passes sealed envelopes it cannot read and deletes each one as soon as it is delivered.</p>
+    <p>The name is the specification: <em>noll</em> is Swedish for zero. Zero identity — there is no sign-up, no profile, and no user directory to appear in. Zero knowledge — what the server cannot read, it cannot leak, sell, or be forced to hand over.</p>
+
+    <div class="zero">
+      <div class="zero-head">Stored on our server about you</div>
+      <div class="zero-row"><span class="zero-label">Phone number</span><span class="zero-value"><strong>None</strong> — never asked</span></div>
+      <div class="zero-row"><span class="zero-label">Email address</span><span class="zero-value"><strong>None</strong> — never asked</span></div>
+      <div class="zero-row"><span class="zero-label">Your name</span><span class="zero-value"><strong>None</strong> — never asked</span></div>
+      <div class="zero-row"><span class="zero-label">Your contact list</span><span class="zero-value"><strong>Never uploaded</strong></span></div>
+      <div class="zero-row"><span class="zero-label">Your messages</span><span class="zero-value"><strong>Deleted on delivery</strong></span></div>
+    </div>
+  </section>
+
+  <section id="absent">
+    <h2>What is deliberately missing</h2>
+    <p>Noll does less than the messenger you use today, on purpose. There are <strong>no read receipts</strong> and <strong>no online or last-seen status</strong> — both are a live feed of when you are holding your phone, and no such feed should exist. There is <strong>no cloud backup</strong> — a backup would mean somewhere holding a copy of your messages. And there is <strong>no phone number</strong>, because an identity you never hand over is the only identity that cannot leak.</p>
+    <p>The full list of what Noll doesn't do — and the reason for each absence — is in the user guide, in one place, so you can read the trade before you make it: <a href="noll-guide.html#not-yet">What Noll doesn't do</a>.</p>
+  </section>
+
+  <section id="more">
+    <h2>Read more</h2>
+    <div class="cards">
+      <a class="card" href="noll-guide.html">
+        <h3>User guide</h3>
+        <p>How Noll works, how to add your first person, and the six words that prove nobody is in the middle.</p>
+        <span class="go">noll-guide.html →</span>
+      </a>
+      <a class="card" href="privacy.html">
+        <h3>Privacy policy</h3>
+        <p>What little exists, stated fully — including what the relay can see. In English and Swedish.</p>
+        <span class="go">privacy.html →</span>
+      </a>
+      <a class="card" href="https://github.com/keets-Project/noll-site/issues">
+        <h3>Contact</h3>
+        <p>Questions and feedback via GitHub Issues — deliberately no email, so no inbox of personal data exists.</p>
+        <span class="go">github.com →</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p>Noll — <a href="noll-guide.html">user guide</a> · <a href="privacy.html">privacy policy</a> · <a href="privacy.html#svenska">integritetspolicy på svenska</a><br>
+    This site is static, self-contained and fetches nothing from third parties — it lives the way the app teaches.</p>
+  </footer>
+
+</div>
+</body>
+</html>
