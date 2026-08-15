@@ -1,0 +1,5 @@
+# No EOL conversion, ever. noll-guide.html and screenshots/ are byte-for-byte
+# mirrors of masters in noll-docs, verified by guide_web_drift_test.dart in
+# noll-app - a CRLF rewrite on checkout would fail that test with an invisible
+# diff (the config.dart incident, noll-docs STATUS 0n, taught this the hard way).
+* -text
