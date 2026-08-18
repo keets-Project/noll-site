@@ -197,7 +197,7 @@
       <div class="zero-row"><span class="zero-label">Message contents</span><span class="zero-value"><strong>End-to-end encrypted</strong> — unreadable to us</span></div>
       <div class="zero-row"><span class="zero-label">Analytics, ads, trackers</span><span class="zero-value"><strong>None</strong> — no third-party code at all</span></div>
     </div>
-    <p style="margin-top:1.5rem">Your account is a random code generated on your phone. It is not linked to your identity, because Noll never learns your identity. There is no sign-up, no login, and no profile.</p>
+    <p style="margin-top:1.5rem">Your account is a random code the relay assigns the first time your phone connects — the device does not choose it. It is not linked to your identity, because Noll never learns your identity. There is no sign-up, no login, and no profile.</p>
   </section>
 
   <section id="never-collect">
@@ -211,7 +211,7 @@
     <p>Noll's server is a relay: its job is to pass sealed envelopes between phones. It stores two kinds of data:</p>
     <h3>Your account row</h3>
     <ul>
-      <li><strong>Your account id</strong> — a random code (format <code>XXXX-XXXX-XXXX</code>) generated on your phone. It contains no information about you.</li>
+      <li><strong>Your account id</strong> — a random code (format <code>XXXX-XXXX-XXXX</code>) the relay assigns; your phone does not choose it. It contains no information about you.</li>
       <li><strong>Your public keys</strong> — the material other people's phones use to encrypt messages to you. Public keys cannot be used to read anything.</li>
       <li><strong>The day the account was created</strong> — the date only, not the time.</li>
     </ul>
@@ -315,7 +315,7 @@
       <div class="zero-row"><span class="zero-label">Meddelandeinnehåll</span><span class="zero-value"><strong>Totalsträckskrypterat</strong> — oläsbart för oss</span></div>
       <div class="zero-row"><span class="zero-label">Analys, annonser, spårare</span><span class="zero-value"><strong>Inga</strong> — ingen tredjepartskod alls</span></div>
     </div>
-    <p style="margin-top:1.5rem">Ditt konto är en slumpmässig kod som skapas på din telefon. Den är inte kopplad till din identitet, eftersom Noll aldrig får veta din identitet. Det finns ingen registrering, ingen inloggning och ingen profil.</p>
+    <p style="margin-top:1.5rem">Ditt konto är en slumpmässig kod som relät tilldelar första gången din telefon ansluter — enheten väljer den inte. Den är inte kopplad till din identitet, eftersom Noll aldrig får veta din identitet. Det finns ingen registrering, ingen inloggning och ingen profil.</p>
 
     <h2>1. Vad vi aldrig samlar in</h2>
     <p>Noll har inget begrepp om vem du är. Appen frågar aldrig efter — och har ingenstans att ange — telefonnummer, e-postadress eller namn. Det finns ingen användarkatalog. Din kontaktlista stannar på din telefon och laddas aldrig upp. Smeknamn du ger dina kontakter stannar på din telefon och skickas aldrig någonstans.</p>
@@ -325,7 +325,7 @@
     <p>Nolls server är ett relä: dess uppgift är att skicka förseglade kuvert mellan telefoner. Den lagrar två sorters data:</p>
     <h3>Din kontorad</h3>
     <ul>
-      <li><strong>Ditt konto-id</strong> — en slumpmässig kod (format <code>XXXX-XXXX-XXXX</code>) som skapas på din telefon. Den innehåller ingen information om dig.</li>
+      <li><strong>Ditt konto-id</strong> — en slumpmässig kod (format <code>XXXX-XXXX-XXXX</code>) som relät tilldelar; din telefon väljer den inte. Den innehåller ingen information om dig.</li>
       <li><strong>Dina publika nycklar</strong> — det material andras telefoner använder för att kryptera meddelanden till dig. Publika nycklar kan inte användas för att läsa något.</li>
       <li><strong>Dagen kontot skapades</strong> — endast datumet, inte klockslaget.</li>
     </ul>
