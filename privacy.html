@@ -195,7 +195,7 @@
       <div class="zero-row"><span class="zero-label">Your name</span><span class="zero-value"><strong>None</strong> — never asked</span></div>
       <div class="zero-row"><span class="zero-label">Your contact list</span><span class="zero-value"><strong>Never uploaded</strong></span></div>
       <div class="zero-row"><span class="zero-label">Message contents</span><span class="zero-value"><strong>End-to-end encrypted</strong> — unreadable to us</span></div>
-      <div class="zero-row"><span class="zero-label">Analytics, ads, trackers</span><span class="zero-value"><strong>None</strong> — no third-party code at all</span></div>
+      <div class="zero-row"><span class="zero-label">Analytics, ads, trackers</span><span class="zero-value"><strong>None</strong> — no analytics, ad, or tracking code</span></div>
     </div>
     <p style="margin-top:1.5rem">Your account is a random code the relay assigns the first time your phone connects — the device does not choose it. It is not linked to your identity, because Noll never learns your identity. There is no sign-up, no login, and no profile.</p>
   </section>
@@ -203,7 +203,7 @@
   <section id="never-collect">
     <h2>1. What we never collect</h2>
     <p>Noll has no concept of who you are. The app never asks for — and has nowhere to enter — a phone number, an email address, or a name. There is no user directory. Your contact list stays on your phone and is never uploaded. Nicknames you give your contacts stay on your phone and are never sent anywhere.</p>
-    <p>Noll contains no analytics, no advertising, no crash reporting service, and no third-party SDKs. Nothing — no fonts, no code, no configuration — is fetched from third parties at runtime.</p>
+    <p>Noll contains no analytics, no advertising, and no crash reporting service. The only third-party libraries in the build are Android's own — the camera component that scans QR codes, and the standard startup and lifecycle components — and none of them fetches or sends anything. Nothing — no fonts, no code, no configuration — is fetched from third parties at runtime.</p>
   </section>
 
   <section id="server-stores">
@@ -313,13 +313,13 @@
       <div class="zero-row"><span class="zero-label">Ditt namn</span><span class="zero-value"><strong>Inget</strong> — efterfrågas aldrig</span></div>
       <div class="zero-row"><span class="zero-label">Din kontaktlista</span><span class="zero-value"><strong>Laddas aldrig upp</strong></span></div>
       <div class="zero-row"><span class="zero-label">Meddelandeinnehåll</span><span class="zero-value"><strong>Totalsträckskrypterat</strong> — oläsbart för oss</span></div>
-      <div class="zero-row"><span class="zero-label">Analys, annonser, spårare</span><span class="zero-value"><strong>Inga</strong> — ingen tredjepartskod alls</span></div>
+      <div class="zero-row"><span class="zero-label">Analys, annonser, spårare</span><span class="zero-value"><strong>Inga</strong> — ingen analys-, annons- eller spårningskod</span></div>
     </div>
     <p style="margin-top:1.5rem">Ditt konto är en slumpmässig kod som relät tilldelar första gången din telefon ansluter — enheten väljer den inte. Den är inte kopplad till din identitet, eftersom Noll aldrig får veta din identitet. Det finns ingen registrering, ingen inloggning och ingen profil.</p>
 
     <h2>1. Vad vi aldrig samlar in</h2>
     <p>Noll har inget begrepp om vem du är. Appen frågar aldrig efter — och har ingenstans att ange — telefonnummer, e-postadress eller namn. Det finns ingen användarkatalog. Din kontaktlista stannar på din telefon och laddas aldrig upp. Smeknamn du ger dina kontakter stannar på din telefon och skickas aldrig någonstans.</p>
-    <p>Noll innehåller ingen analys, ingen reklam, ingen kraschrapporteringstjänst och inga tredjeparts-SDK:er. Ingenting — inga typsnitt, ingen kod, ingen konfiguration — hämtas från tredje part när appen körs.</p>
+    <p>Noll innehåller ingen analys, ingen reklam och ingen kraschrapporteringstjänst. De enda tredjepartsbiblioteken i bygget är Androids egna — kamerakomponenten som skannar QR-koder och standardkomponenterna för uppstart och livscykel — och inget av dem hämtar eller skickar något. Ingenting — inga typsnitt, ingen kod, ingen konfiguration — hämtas från tredje part när appen körs.</p>
 
     <h2>2. Vad vår server lagrar</h2>
     <p>Nolls server är ett relä: dess uppgift är att skicka förseglade kuvert mellan telefoner. Den lagrar två sorters data:</p>
