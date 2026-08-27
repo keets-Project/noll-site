@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noll — Deleting your account</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root{
+    --ink:        #10171a;
+    --ink-soft:   #4a575c;
+    --ink-faint:  #8a969a;
+    --paper:      #e7eae7;
+    --paper-warm: #f1f3f0;
+    --rule:       #c9d0cb;
+    --unverified: #b4531b;
+    --verified:   #1d6b4c;
+
+    --display: "Space Grotesk", system-ui, sans-serif;
+    --body:    "Source Serif 4", Georgia, serif;
+    --mono:    "JetBrains Mono", ui-monospace, monospace;
+
+    --measure: 34rem;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:1.0625rem;
+    line-height:1.65;
+    font-optical-sizing:auto;
+  }
+
+  .wrap{
+    max-width:44rem;
+    margin:0 auto;
+    padding:0 1.5rem 6rem;
+  }
+
+  nav.site{
+    padding:1.25rem 0 0;
+    font-family:var(--mono);
+    font-size:0.6875rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+  }
+  nav.site a{ color:var(--ink-soft); text-decoration:none; margin-right:1.5rem; }
+  nav.site a:hover{ color:var(--ink); text-decoration:underline; }
+
+  .masthead{
+    padding:3.5rem 0 2.5rem;
+    border-bottom:1px solid var(--rule);
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:0.6875rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    margin:0 0 2rem;
+  }
+  .masthead h1{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(2.25rem, 6vw, 3.5rem);
+    line-height:1.05;
+    letter-spacing:-0.03em;
+    margin:0 0 1.25rem;
+  }
+  .standfirst{
+    max-width:var(--measure);
+    font-size:1.125rem;
+    color:var(--ink-soft);
+    margin:0;
+  }
+  .meta{
+    font-family:var(--mono);
+    font-size:0.75rem;
+    color:var(--ink-soft);
+    margin:1.75rem 0 0;
+  }
+
+  h2{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(1.4rem, 3vw, 1.75rem);
+    letter-spacing:-0.02em;
+    line-height:1.15;
+    margin:3rem 0 1rem;
+  }
+  h3{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:1.0625rem;
+    margin:2rem 0 0.5rem;
+  }
+  p, li{ max-width:var(--measure); }
+  ul{ padding-left:1.25rem; }
+  code{
+    font-family:var(--mono);
+    font-size:0.85em;
+    background:var(--paper-warm);
+    border:1px solid var(--rule);
+    padding:0.05em 0.35em;
+    border-radius:3px;
+  }
+  a{ color:var(--ink); }
+
+  .zero{
+    margin:2.5rem 0 0;
+    border:1px solid var(--rule);
+    background:var(--paper-warm);
+  }
+  .zero-head{
+    padding:1.1rem 1.5rem;
+    border-bottom:1px solid var(--rule);
+    font-family:var(--mono);
+    font-size:0.6875rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .zero-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:1.5rem;
+    padding:0.85rem 1.5rem;
+    border-bottom:1px solid var(--rule);
+  }
+  .zero-row:last-child{ border-bottom:0; }
+  .zero-label{ font-size:1rem; }
+  .zero-value{
+    font-family:var(--mono);
+    font-size:0.8125rem;
+    color:var(--ink-soft);
+    text-align:right;
+    flex-shrink:0;
+  }
+  .zero-value strong{ color:var(--ink); }
+
+  .callout{
+    max-width:var(--measure);
+    border-left:3px solid var(--unverified);
+    background:var(--paper-warm);
+    padding:1rem 1.25rem;
+    margin:1.5rem 0;
+  }
+  .callout p{ margin:0.5rem 0; }
+
+  .lang-divider{
+    margin:5rem 0 0;
+    padding:2.5rem 0 0;
+    border-top:3px double var(--rule);
+  }
+
+  footer{
+    margin-top:5rem;
+    padding-top:1.5rem;
+    border-top:1px solid var(--rule);
+    font-size:0.875rem;
+    color:var(--ink-faint);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="site">
+    <a href="index.html">Noll</a>
+    <a href="noll-guide.html">User guide</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="delete.html" aria-current="page">Delete your account</a>
+    <a href="#svenska">På svenska</a>
+  </nav>
+
+  <header class="masthead">
+    <p class="eyebrow">Noll — deleting your account</p>
+    <h1>Deleting your account</h1>
+    <p class="standfirst">How to delete your Noll account and everything belonging to it, what that removes, and — stated as plainly as the rest of this site — what it cannot reach.</p>
+    <p class="meta">Last updated: 27 August 2026 · Applies to the Android app <code>se.keets.noll_app</code> ("Noll")<br>
+    This page is written in English and translated into Swedish below. The English version is the normative one.</p>
+  </header>
+
+  <section id="how">
+    <h2>1. How to delete your account</h2>
+    <p>It is done in the app, in four steps, and takes about ten seconds:</p>
+    <ol>
+      <li>Open <strong>Settings</strong>.</li>
+      <li>Choose <strong>Delete everything</strong>.</li>
+      <li>Read what the screen tells you it can and cannot do.</li>
+      <li>Enter your PIN and press <strong>Delete everything permanently</strong>.</li>
+    </ol>
+    <p>There is no account to sign into, no form to fill in and nobody to email, because there is no account system: your account is a random code the relay issued to your phone, and the only thing in the world that can prove it is yours is a private key that never leaves the device.</p>
+  </section>
+
+  <section id="what-goes">
+    <h2>2. What is deleted</h2>
+    <p><strong>On your phone:</strong> the account, every message, every contact, every key, and the encrypted database itself. The keys are destroyed, which leaves anything that somehow survived unreadable — including to you. Nobody can put it back, us included.</p>
+    <p><strong>On our server:</strong> your account row — the random account code and the public keys others use to encrypt to you — together with every unused prekey, any unused invite link, and every envelope still waiting there for you. All of it, in one request, at the moment you press the button.</p>
+    <p>The server never had anything else about you to delete. It holds no name, no email address, no phone number, no contact list, no record of who you talked to and no readable message. That is not a promise about deletion; it is the <a href="privacy.html#server-stores">shape of the database</a>.</p>
+  </section>
+
+  <section id="what-stays">
+    <h2>3. What it cannot reach</h2>
+    <p>Four things, and none of them is an oversight. They are what stays outside the reach of any deletion this app could honestly offer.</p>
+    <ul>
+      <li><strong>Messages you have already sent.</strong> A message on its way to someone else waits under <em>their</em> account until it is delivered or expires (30 days at most). It is that person's mail. Deleting it because the sender left would mean destroying somebody else's undelivered post on a stranger's word.</li>
+      <li><strong>Other people's copies.</strong> Your conversations exist on their phones too. Nothing here reaches them, and nothing ever could.</li>
+      <li><strong>Backups taken before you deleted.</strong> The relay's database is copied before every update, as any operated service's is. We will not promise you a deletion schedule for those copies that we cannot yet guarantee, so we say this instead: until a copy is rotated out, your row may still be in it.</li>
+      <li><strong>Your account row, if the server could not be reached.</strong> See below.</li>
+    </ul>
+  </section>
+
+  <section id="offline">
+    <h2>4. If the server cannot be reached</h2>
+    <div class="callout">
+      <p><strong>Your phone is erased anyway, and the account row is left behind.</strong></p>
+      <p>A relay that is down, or a phone with no connection, must not be able to stop you deleting your own phone — the local deletion is the one that protects somebody standing with the device in their hand. So it goes ahead regardless.</p>
+      <p>The app tells you when this has happened, on the screen you land on afterwards. Nothing in the row can be read and no message can ever be opened again — the phone that held the matching private half no longer exists — but the row is there until it is asked for again.</p>
+    </div>
+  </section>
+
+  <section id="no-app">
+    <h2>5. If you no longer have the app</h2>
+    <p><strong>There is no way to request deletion without it, and that is the design rather than an oversight.</strong></p>
+    <p>Only the private key held on your phone can authorise the request. No copy of it exists anywhere else, including with us — the same fact that makes your messages unreadable to us. An account we could delete on your behalf would be an account we could delete without being asked, and one an impostor could ask us to delete for you.</p>
+    <p>We deliberately publish no email address and offer no deletion form, for the same reason: an inbox of requests, each naming an account code, would itself become a store of exactly the data this app exists not to keep. A public issue carrying your account code would be worse than the row it asked us to remove.</p>
+    <p>If the phone is already gone, so is the only key that ever made the row useful — to you, to us, and to anyone else. What remains is a random code and two public keys that can no longer encrypt to any reachable device, holding nothing about who you are or who you spoke to.</p>
+  </section>
+
+  <section id="more">
+    <h2>6. Where this is written down</h2>
+    <p>The full picture is in the <a href="privacy.html#deletion">privacy policy, section 7</a>, and the <a href="noll-guide.html">user guide</a> describes the same steps from inside the app. This page exists so the answer has a public address of its own.</p>
+  </section>
+
+  <!-- ================= SVENSKA ================= -->
+
+  <section class="lang-divider" id="svenska">
+    <header>
+      <p class="eyebrow">Noll — radera ditt konto</p>
+      <h1 style="font-family:var(--display);font-weight:700;font-size:clamp(2rem,5vw,3rem);letter-spacing:-0.03em;line-height:1.05;margin:0 0 1.25rem">Radera ditt konto</h1>
+      <p class="standfirst">Hur du raderar ditt Noll-konto och allt som hör till det, vad det tar bort, och — sagt lika rakt som resten av den här sajten — vad det inte når.</p>
+      <p class="meta">Senast uppdaterad: 27 augusti 2026 · Gäller Android-appen <code>se.keets.noll_app</code> ("Noll")<br>
+      Sidan är skriven på engelska och översatt till svenska. <strong>Den engelska versionen ovan är den normativa.</strong></p>
+    </header>
+
+    <h2>1. Så raderar du ditt konto</h2>
+    <p>Det görs i appen, i fyra steg, och tar ungefär tio sekunder:</p>
+    <ol>
+      <li>Öppna <strong>Settings</strong>.</li>
+      <li>Välj <strong>Delete everything</strong>.</li>
+      <li>Läs vad skärmen säger att den kan och inte kan göra.</li>
+      <li>Ange din PIN och tryck <strong>Delete everything permanently</strong>.</li>
+    </ol>
+    <p>Det finns inget konto att logga in på, inget formulär att fylla i och ingen att mejla, eftersom det inte finns något kontosystem: ditt konto är en slumpmässig kod som relät tilldelade din telefon, och det enda i världen som kan bevisa att den är din är en privat nyckel som aldrig lämnar enheten.</p>
+
+    <h2>2. Vad som raderas</h2>
+    <p><strong>På din telefon:</strong> kontot, varje meddelande, varje kontakt, varje nyckel och den krypterade databasen själv. Nycklarna förstörs, vilket lämnar allt som på något sätt överlevde oläsbart — även för dig. Ingen kan lägga tillbaka det, inte vi heller.</p>
+    <p><strong>På vår server:</strong> din kontorad — den slumpmässiga kontokoden och de publika nycklar andra använder för att kryptera till dig — tillsammans med alla oanvända prenycklar, eventuell oanvänd inbjudningslänk och varje kuvert som fortfarande väntar där på dig. Allt, i en enda begäran, i samma ögonblick som du trycker.</p>
+    <p>Servern hade aldrig något annat om dig att radera. Den har inget namn, ingen e-postadress, inget telefonnummer, ingen kontaktlista, ingen uppgift om vem du talat med och inget läsbart meddelande. Det är inte ett löfte om radering; det är <a href="privacy.html#svenska">databasens form</a>.</p>
+
+    <h2>3. Vad den inte når</h2>
+    <p>Fyra saker, och ingen av dem är ett förbiseende. De ligger utanför räckhåll för varje radering den här appen ärligt kan erbjuda.</p>
+    <ul>
+      <li><strong>Meddelanden du redan skickat.</strong> Ett meddelande på väg till någon annan väntar under <em>deras</em> konto tills det levereras eller löper ut (som mest 30 dagar). Det är den personens post. Att radera det för att avsändaren lämnat vore att förstöra någon annans olevererade post på en främlings ord.</li>
+      <li><strong>Andras kopior.</strong> Dina samtal finns på deras telefoner också. Inget här når dem, och inget skulle någonsin kunna göra det.</li>
+      <li><strong>Säkerhetskopior tagna innan du raderade.</strong> Reläts databas kopieras före varje uppdatering, som varje driftsatt tjänsts görs. Vi tänker inte lova dig ett raderingsschema för de kopiorna som vi ännu inte kan garantera, så vi säger det här i stället: tills en kopia roterats ut kan din rad finnas kvar i den.</li>
+      <li><strong>Din kontorad, om servern inte kunde nås.</strong> Se nedan.</li>
+    </ul>
+
+    <h2>4. Om servern inte kan nås</h2>
+    <div class="callout">
+      <p><strong>Din telefon raderas ändå, och kontoraden blir kvar.</strong></p>
+      <p>Ett relä som ligger nere, eller en telefon utan uppkoppling, ska inte kunna hindra dig från att radera din egen telefon — den lokala raderingen är den som skyddar någon som står med enheten i handen. Alltså går den vidare oavsett.</p>
+      <p>Appen säger till när det har hänt, på skärmen du landar på efteråt. Inget i raden går att läsa och inget meddelande kan någonsin öppnas igen — telefonen som höll den matchande privata halvan finns inte längre — men raden ligger kvar tills någon ber om den igen.</p>
+    </div>
+
+    <h2>5. Om du inte längre har appen</h2>
+    <p><strong>Det finns inget sätt att begära radering utan den, och det är designen snarare än ett förbiseende.</strong></p>
+    <p>Bara den privata nyckeln på din telefon kan auktorisera begäran. Ingen kopia av den finns någon annanstans, inte heller hos oss — samma faktum som gör dina meddelanden oläsbara för oss. Ett konto vi kunde radera åt dig vore ett konto vi kunde radera utan att bli ombedda, och ett som en bedragare kunde be oss radera i ditt namn.</p>
+    <p>Vi publicerar medvetet ingen e-postadress och erbjuder inget raderingsformulär, av samma skäl: en inkorg med begäranden, var och en med en kontokod i, vore i sig ett lager av precis den data den här appen finns för att inte ha. Ett publikt ärende med din kontokod i vore värre än raden det bad oss ta bort.</p>
+    <p>Är telefonen redan borta är också den enda nyckel som någonsin gjorde raden användbar borta — för dig, för oss och för alla andra. Kvar finns en slumpmässig kod och två publika nycklar som inte längre kan kryptera till någon nåbar enhet, och som inte innehåller något om vem du är eller vem du talat med.</p>
+
+    <h2>6. Var det står skrivet</h2>
+    <p>Hela bilden finns i <a href="privacy.html#svenska">integritetspolicyn, avsnitt 7</a>, och <a href="noll-guide.html">användarguiden</a> beskriver samma steg inifrån appen. Den här sidan finns för att svaret ska ha en egen publik adress.</p>
+  </section>
+
+  <footer>
+    <p>Noll — <a href="index.html">about</a> · <a href="noll-guide.html">user guide</a> · <a href="privacy.html">privacy policy</a><br>
+    This site is static, self-contained and fetches nothing from third parties — it lives the way the app teaches.</p>
+  </footer>
+
+</div>
+</body>
+</html>

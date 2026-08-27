@@ -175,6 +175,7 @@
     <a href="index.html">Noll</a>
     <a href="noll-guide.html">User guide</a>
     <a href="privacy.html" aria-current="page">Privacy</a>
+    <a href="delete.html">Delete your account</a>
     <a href="#svenska">På svenska</a>
   </nav>
 
@@ -182,7 +183,7 @@
     <p class="eyebrow">Noll — privacy policy</p>
     <h1>Privacy policy</h1>
     <p class="standfirst">Noll is built so that there is almost nothing to write a privacy policy about. This page describes the little that exists, and is deliberately honest about what our server can and cannot see.</p>
-    <p class="meta">Last updated: 16 August 2026 · Version 1.0 · Applies to the Android app <code>se.keets.noll_app</code> ("Noll")<br>
+    <p class="meta">Last updated: 27 August 2026 · Version 1.1 · Applies to the Android app <code>se.keets.noll_app</code> ("Noll")<br>
     This policy is written in English and translated into Swedish below. The English version is the normative one; the Swedish version is a translation.</p>
   </header>
 
@@ -269,13 +270,16 @@
 
   <section id="deletion">
     <h2>7. Deleting your data</h2>
-    <p>Settings contains <strong>Delete everything</strong>: it erases the account, every message and every contact from your phone, confirmed by your PIN. It cannot be undone, by you or by us.</p>
+    <p>Settings contains <strong>Delete everything</strong>: it erases the account, every message and every contact from your phone, confirmed by your PIN. The same tap asks our server to delete your account row. It cannot be undone, by you or by us.</p>
+    <p>What goes from the server: your account row — the random id and your public keys — every unused prekey, any unused invite link, and every envelope still waiting there for you.</p>
     <p>Stated plainly, because you are the kind of reader who wants to know:</p>
     <ul>
+      <li><strong>If the server cannot be reached, your phone is erased anyway and the account row is left behind.</strong> A relay that is down must not be able to stop you deleting your own phone, so it cannot. The app tells you when this has happened. Nothing in the row can be read and no message can ever be opened again — the phone that held the matching private half no longer exists — but the row is there until it is asked for again.</li>
+      <li>It cannot delete what you have already sent. Messages on their way to someone else wait under <em>their</em> account until they are delivered or expire (30 days at most). They are that person's mail, not yours.</li>
       <li>It cannot delete messages from anyone else's phone, and cannot make your contacts forget you.</li>
-      <li>Envelopes still waiting for you on the server are deleted when they expire (30 days at most), not at that instant.</li>
-      <li><strong>Your account row — the random id and your public keys — remains on the server permanently.</strong> Nothing in it is readable, nothing in it identifies you, and the keys become useless the moment the phone holding the private half is erased. But the row is not removed, and we would rather write that here than let you infer otherwise.</li>
+      <li><strong>A backup taken before you deleted may still contain your row.</strong> The relay's database is copied before every update, as any operated service's is. We will not promise you a deletion schedule for those copies that we cannot yet guarantee, so we tell you this instead: until a copy is rotated out, your row may still be in it.</li>
     </ul>
+    <p><strong>There is no way to request deletion without the app, and that is the design rather than an oversight.</strong> Only the private key held on your phone can authorise the request; no copy of it exists anywhere else, including with us. An account we could delete on your behalf would be an account we could delete without being asked. If the phone is already gone, so is the only key that ever made the row useful — to you, to us, and to anyone else. See <a href="delete.html">Deleting your account</a>.</p>
   </section>
 
   <section id="children">
@@ -301,7 +305,7 @@
       <p class="eyebrow">Noll — integritetspolicy</p>
       <h1 style="font-family:var(--display);font-weight:700;font-size:clamp(2rem,5vw,3rem);letter-spacing:-0.03em;line-height:1.05;margin:0 0 1.25rem">Integritetspolicy</h1>
       <p class="standfirst">Noll är byggd så att det nästan inte finns något att skriva en integritetspolicy om. Den här sidan beskriver det lilla som finns, och är medvetet ärlig om vad vår server kan och inte kan se.</p>
-      <p class="meta">Senast uppdaterad: 16 augusti 2026 · Version 1.0 · Gäller Android-appen <code>se.keets.noll_app</code> ("Noll")<br>
+      <p class="meta">Senast uppdaterad: 27 augusti 2026 · Version 1.1 · Gäller Android-appen <code>se.keets.noll_app</code> ("Noll")<br>
       Policyn är skriven på engelska och översatt till svenska. <strong>Den engelska versionen ovan är den normativa; detta är en översättning.</strong></p>
     </header>
 
@@ -373,13 +377,16 @@
     </ul>
 
     <h2>7. Radera dina data</h2>
-    <p>Inställningarna innehåller <strong>Delete everything</strong>: den raderar kontot, varje meddelande och varje kontakt från din telefon, bekräftat med din PIN. Det kan inte ångras, varken av dig eller av oss.</p>
+    <p>Inställningarna innehåller <strong>Delete everything</strong>: den raderar kontot, varje meddelande och varje kontakt från din telefon, bekräftat med din PIN. Samma tryck ber vår server radera din kontorad. Det kan inte ångras, varken av dig eller av oss.</p>
+    <p>Det här försvinner från servern: din kontorad — det slumpmässiga id:t och dina publika nycklar — alla oanvända prenycklar, eventuell oanvänd inbjudningslänk, och varje kuvert som fortfarande väntar där på dig.</p>
     <p>Sagt rakt ut, eftersom du är den sortens läsare som vill veta:</p>
     <ul>
+      <li><strong>Om servern inte kan nås raderas telefonen ändå, och kontoraden blir kvar.</strong> Ett relä som ligger nere ska inte kunna hindra dig från att radera din egen telefon, och kan det inte heller. Appen säger till när det har hänt. Inget i raden går att läsa och inget meddelande kan någonsin öppnas igen — telefonen som höll den matchande privata halvan finns inte längre — men raden ligger kvar tills någon ber om den igen.</li>
+      <li>Den kan inte radera det du redan har skickat. Meddelanden på väg till någon annan väntar under <em>deras</em> konto tills de levereras eller löper ut (som mest 30 dagar). De är den personens post, inte din.</li>
       <li>Den kan inte radera meddelanden från någon annans telefon, och kan inte få dina kontakter att glömma dig.</li>
-      <li>Kuvert som fortfarande väntar på dig på servern raderas när de löper ut (som mest 30 dagar), inte i det ögonblicket.</li>
-      <li><strong>Din kontorad — det slumpmässiga id:t och dina publika nycklar — blir kvar på servern permanent.</strong> Inget i den är läsbart, inget i den identifierar dig, och nycklarna blir oanvändbara i samma stund som telefonen med den privata halvan raderas. Men raden tas inte bort, och vi skriver hellre det här än låter dig anta motsatsen.</li>
+      <li><strong>En säkerhetskopia tagen innan du raderade kan fortfarande innehålla din rad.</strong> Reläts databas kopieras före varje uppdatering, som varje driftsatt tjänsts görs. Vi tänker inte lova dig ett raderingsschema för de kopiorna som vi ännu inte kan garantera, så vi säger det här i stället: tills en kopia roterats ut kan din rad finnas kvar i den.</li>
     </ul>
+    <p><strong>Det finns inget sätt att begära radering utan appen, och det är designen snarare än en brist.</strong> Bara den privata nyckeln på din telefon kan auktorisera begäran; ingen kopia av den finns någon annanstans, inte heller hos oss. Ett konto vi kunde radera åt dig vore ett konto vi kunde radera utan att bli ombedda. Är telefonen redan borta är också den enda nyckel som någonsin gjorde raden användbar borta — för dig, för oss och för alla andra. Se <a href="delete.html">Radera ditt konto</a>.</p>
 
     <h2>8. Barn</h2>
     <p>Noll riktar sig inte till barn under 13 år. Appen samlar inte in personuppgifter från någon, barn inräknade, och innehåller varken reklam eller köp i appen.</p>
@@ -393,7 +400,7 @@
   </section>
 
   <footer>
-    <p>Noll — <a href="index.html">about</a> · <a href="noll-guide.html">user guide</a> · <a href="privacy.html">privacy policy</a><br>
+    <p>Noll — <a href="index.html">about</a> · <a href="noll-guide.html">user guide</a> · <a href="privacy.html">privacy policy</a> · <a href="delete.html">delete your account</a><br>
     This site is static, self-contained and fetches nothing from third parties — it lives the way the app teaches.</p>
   </footer>
 
